@@ -1,0 +1,6 @@
+export { default as CustomInputComponent } from './CustomInputComponent.vue'
+export { default as CustomDateComponent } from './CustomDateComponent.vue'
+export { default as CustomSelectComponent } from './CustomSelectComponent.vue'
+export { default as CustomCheckBoxComponent } from './CustomCheckBoxComponent.vue'
+export { default as CustomTextareaComponent } from './CustomTextareaComponent.vue'
+// export { default as CustomRadioComponent } from './CustomRadio.vue'
