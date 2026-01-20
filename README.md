@@ -1,277 +1,29 @@
-# Nuxt Minimal Starter
+# Portfolio - Finance Personnelle avec Nuxt.js
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Ce projet est une application de gestion de finances personnelles développée avec **Nuxt.js** (basé sur Vue.js 3), suivant une architecture full-stack et modulaire. L'objectif est de fournir un tableau de bord complet pour le suivi des transactions, des budgets et des objectifs d'épargne.
 
-## Setup
+## Implémentations et Compétences Techniques Démontrées
 
-Make sure to install dependencies:
+### 1. **Architecture et Configuration du Projet**
+*   **Initialisation d'un projet Nuxt 3** : Mise en place de l'environnement de développement, incluant la structure des répertoires, la configuration TypeScript (`tsconfig.json`), et la gestion des dépendances avec `npm`.
+*   **Qualité de Code** : Intégration d'**ESLint** et **Prettier** pour garantir la cohérence et la maintenabilité du code via le linting et le formatage automatique.
+*   **Gestion des versions** : Structuration de l'historique du projet avec **Git** en utilisant des commits atomiques et la convention "Conventional Commits" pour une meilleure lisibilité.
 
-```bash
-# npm
-npm install
+### 2. **Backend et Base de Données**
+*   **Base de Données et ORM** : Intégration de **Drizzle ORM**, un ORM TypeScript "headless", pour une interaction sécurisée et typée avec une base de données SQL.
+*   **Modélisation des Données** : Définition des schémas de données, des relations (one-to-many, many-to-many), et gestion des migrations via des snapshots Drizzle.
+*   **API RESTful** : Développement de l'API backend en utilisant les routes intégrées de Nuxt (`server/api`), organisées par ressource (comptes, transactions, budgets, etc.) en respectant les principes REST.
+*   **Design Pattern** : Implémentation d'une architecture back-end suivant le pattern **Repository** et **Service**. La couche de services contient la logique métier, tandis que la couche de dépôts gère l'accès et la manipulation des données.
 
-# pnpm
-pnpm install
+### 3. **Frontend et UI**
+*   **Composition API de Vue.js 3** : Développement d'une interface utilisateur réactive et modulaire avec la Composition API de Vue 3.
+*   **Composants Réutilisables** : Création d'une librairie de composants UI, incluant des formulaires dynamiques, des filtres, des graphiques (via `chart.js`) et des éléments de tableau de bord.
+*   **Gestion de l'État Centralisée** : Utilisation de **Pinia** (le store officiel de Nuxt 3) pour une gestion d'état robuste et prévisible à travers l'application (ex: `transaction.store.ts`, `user.store.ts`).
+*   **Composables** : Création de `composables` Vue 3 (ex: `useTransactionFilter`, `useZodForm`) pour encapsuler et réutiliser la logique métier et réactive, favorisant un code propre et découplé.
+*   **Styling avec Tailwind CSS** : Utilisation de **Tailwind CSS** en mode "utility-first" pour construire une interface utilisateur personnalisée, moderne et responsive.
 
-# yarn
-yarn install
+### 4. **Validation et Partage de Code**
+*   **Validation de Schémas avec Zod** : Mise en place de la validation des données avec **Zod**. Les schémas sont utilisés à la fois côté client pour les formulaires et côté serveur pour sécuriser les points d'entrée de l'API, garantissant ainsi l'intégrité des données.
+*   **Code Isomorphe** : Structuration du projet pour permettre le partage de code (types, schémas de validation, DTOs) entre le backend et le frontend, ce qui réduit la duplication de code et améliore la maintenabilité.
 
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more
-
-information.
-
-{
-"compilerOptions": {
-"paths": {
-"nitropack/types": [
-"../node_modules/nitropack/types"
-],
-"nitropack/runtime": [
-"../node_modules/nitropack/runtime"
-],
-"nitropack": [
-"../node_modules/nitropack"
-],
-"defu": [
-"../node_modules/defu"
-],
-"h3": [
-"../node_modules/h3"
-],
-"consola": [
-"../node_modules/consola"
-],
-"ofetch": [
-"../node_modules/ofetch"
-],
-"@unhead/vue": [
-"../node_modules/@unhead/vue"
-],
-"@nuxt/devtools": [
-"../node_modules/@nuxt/devtools"
-],
-"@vue/runtime-core": [
-"../node_modules/@vue/runtime-core"
-],
-"@vue/compiler-sfc": [
-"../node_modules/@vue/compiler-sfc"
-],
-"unplugin-vue-router/client": [
-"../node_modules/unplugin-vue-router/client"
-],
-"@nuxt/schema": [
-"../node_modules/@nuxt/schema"
-],
-"nuxt": [
-"../node_modules/nuxt"
-],
-"vite/client": [
-"../node_modules/vite/client"
-],
-"~": [
-"../app"
-],
-"~/_": [
-"../app/_"
-],
-"@": [
-"../app"
-],
-"@/_": [
-"../app/_"
-],
-"~~": [
-".."
-],
-"~~/_": [
-"../_"
-],
-"@@": [
-".."
-],
-"@@/_": [
-"../_"
-],
-"#shared": [
-"../shared"
-],
-"#shared/_": [
-"../shared/_"
-],
-"@stores": [
-"../../../..//app/stores"
-],
-"@utils": [
-"../../../..//app/utils"
-],
-"#app": [
-"../node_modules/nuxt/dist/app"
-],
-"#app/_": [
-"../node_modules/nuxt/dist/app/_"
-],
-"vue-demi": [
-"../node_modules/nuxt/dist/app/compat/vue-demi"
-],
-"#image": [
-"../node_modules/@nuxt/image/dist/runtime"
-],
-"#image/_": [
-"../node_modules/@nuxt/image/dist/runtime/_"
-],
-"#vue-router": [
-"../node_modules/vue-router"
-],
-"#unhead/composables": [
-"../node_modules/nuxt/dist/head/runtime/composables"
-],
-"#imports": [
-"./imports"
-],
-"#tailwind-config": [
-"./tailwind/expose"
-],
-"#tailwind-config/_": [
-"./tailwind/expose/_"
-],
-"#app-manifest": [
-"./manifest/meta/dev"
-],
-"#components": [
-"./components"
-],
-"#build": [
-"."
-],
-"#build/_": [
-"./_"
-]
-},
-"esModuleInterop": true,
-"skipLibCheck": true,
-"target": "ESNext",
-"allowJs": true,
-"resolveJsonModule": true,
-"moduleDetection": "force",
-"isolatedModules": true,
-"verbatimModuleSyntax": true,
-"strict": true,
-"noUncheckedIndexedAccess": true,
-"forceConsistentCasingInFileNames": true,
-"noImplicitOverride": true,
-"module": "preserve",
-"noEmit": true,
-"lib": [
-"ESNext",
-"dom",
-"dom.iterable",
-"webworker"
-],
-"jsx": "preserve",
-"jsxImportSource": "vue",
-"types": [],
-"moduleResolution": "Bundler",
-"useDefineForClassFields": true,
-"noImplicitThis": true,
-"allowSyntheticDefaultImports": true
-},
-"include": [
-"./nuxt.d.ts",
-"../app/**/*",
-"../modules/*/runtime/**/*",
-"../layers/*/app/**/*",
-"../layers/*/modules/*/runtime/**/*",
-"../shared/**/*.d.ts",
-"../modules/*/shared/**/*.d.ts",
-"../layers/*/shared/**/*.d.ts",
-"../*.d.ts",
-"../layers/*/*.d.ts",
-"./nuxt.node.d.ts",
-"../modules/*.*",
-"../nuxt.config.*",
-"../.config/nuxt.*",
-"../layers/*/nuxt.config.*",
-"../layers/*/.config/nuxt.*",
-"../layers/*/modules/**/*",
-"../shared/**/*",
-"../modules/*/shared/**/*",
-"../layers/*/shared/**/*",
-"../node_modules/runtime",
-"../node_modules/dist/runtime"
-],
-"exclude": [
-"../node_modules",
-"../node_modules/nuxt/node_modules",
-"../node_modules/@nuxt/eslint/node_modules",
-"../node_modules/@nuxt/fonts/node_modules",
-"../node_modules/@nuxt/icon/node_modules",
-"../node_modules/@nuxt/image/node_modules",
-"../node_modules/@nuxtjs/tailwindcss/node_modules",
-"../node_modules/@pinia/nuxt/node_modules",
-"../node_modules/@nuxt/devtools/node_modules",
-"../node_modules/@nuxt/telemetry/node_modules",
-"../dist",
-"../.data",
-"../modules/*/runtime/server/**/*",
-"../layers/*/server/**/*",
-"../layers/*/modules/*/runtime/server/**/*",
-"../node_modules/runtime/server",
-"../node_modules/dist/runtime/server"
-]
-}
+Ce projet illustre la mise en œuvre de pratiques de développement modernes pour une application web full-stack, en mettant l'accent sur une architecture logicielle solide, la qualité du code et une expérience utilisateur soignée.
